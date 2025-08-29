@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: oracle-cdc-flink
+
+flink:
+  kafka:
+    bootstrap-servers: 172.22.45.19:9092
+    default-topic: flink_cdc_default_topic
+  cdc:
+    tasks:
+      - id: task1
+        enabled: true
+        datasource:
+          type: oracle
+          hostname: 172.33.0.98
+          port: 30026
+          username: flinkuser
+          password: flinkpw
+          database-name: helowin
+          # 自动逸业务字段
+          country: CN
+          source: 1
+        tables:
+          - schema-name: FLINKUSER
+            table-name: CUSTOMERS
+            primary-keys:
+            sink-topic: flink_customers_topic
+          - schema-name: FLINKUSER
+            table-name: PRODUCTS
+            primary-keys:
+            sink-topic: flink_products_topic
+          - schema-name: FLINKUSER
+            table-name: ORDERS
+            primary-keys:
+            sink-topic: flink_orders_topic
+#      - id: task2
+#        enabled: false
+#        datasource:
+#          type: oracle
+#          hostname: 172.33.0.99
+#          port: 30027
+#          username: flinkuser2
+#          password: flinkpw2
+#          database-name: helowin2
+#        tables:
+#          - schema-name: FLINKUSER2
+#            table-name: ORDERS
+#            primary-keys: [ORDER_ID]
+#            sink-topic: flink_orders_topic
+
+
